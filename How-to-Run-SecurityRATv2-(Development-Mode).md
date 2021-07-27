@@ -32,15 +32,26 @@
   
   sleep 5
 
-  cd gateway
-
-  screen -dmS gateway ./mvnw
-
-  cd ../requirement-management
+  cd requirement-management
 
   screen -dmS requirement-management ./mvnw
 
   cd ../case-management
 
   screen -dmS case-management ./mvnw
+
+  cd ../gateway
+
+  screen -dmS gateway ./mvnw
   ```
+4. Open the screen for the gateway microservice with `screen -r gateway` to check that it has started.
+5. Once the gateway microservice has started, go to http://localhost:8080 and login with `admin:admin`.
+
+**NB:** The default configuration for these microservice uses H2 as database. You can also setup MariaDB and configure the database in the application config file (`src/main/resources/config/application-dev.yml`) as follows. This is valid for the **gateway** and the **requirement-management** microservices.
+```yaml
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    url: jdbc:mariadb://localhost:3306/gateway?useLegacyDatetimeCode=false&serverTimezone=UTC
+    username: $DB_USER
+    password: $DB_PASSWORD
+```
