@@ -11,6 +11,7 @@ artifactInfo:
     requirementSet: $requirementSet.id # selected requirementSet id
     parameters:
       - $attribute.id of $attributeKey.type=PARAMETER
+      - $attribute.name
 dates:
   generatedOn: $date
   lastUpdatedOn: $date
